@@ -33,6 +33,10 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(FORECAST)
+    # Verify the file on disk is exactly the forecast the gate will read.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == FORECAST, "written entry differs from forecast"
     print(f"Wrote {len(FORECAST)} chars to {path}")
 
 
